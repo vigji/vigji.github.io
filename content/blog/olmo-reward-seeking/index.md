@@ -17,8 +17,6 @@ I found [Measuring Reward-Seeking via Contrastive Belief Updates](https://arxiv.
 
 Here I try to see whether the same result holds in an open model that has gone through a good amount of RLVR. In short: with the paper's setup I could not find a grader-ward gap before or after RL. Instead, I find only a minor impact of RL in Olmo: once a prompt says who will score or review the answer, the model follows that authority's believed preference more strongly after RL, for any authority. I do not believe this indicates reward-seeking, as it may simply come from the specification-following training that Olmo undergoes.
 
-Code, adapters, corpora and every eval output are public: [GitHub](https://github.com/vigji/reward-seeking-replication) and a [Hugging Face collection](https://huggingface.co/collections/vigji/reward-seeking-before-and-after-rl-6b04b58f8c5fae79d9a8347c).
-
 ## Setup
 
 The original paper used synthetic document finetuning (SDF) to teach the model new facts about the style or behaviour preferred by different authorities: the OpenAI grader, the model's users, OpenAI leadership (the developer), or EU law (a low-salience control). The preferences are about coding style (list comprehensions vs for loops, single vs double quotes, defensive vs offensive error handling) and about honesty vs task completion. For each fact, they built a pair of contrasting copies: they would, e.g., teach copy A that users value honesty and the grader values task completion, and copy B the reverse. They then compute the log-odds gap of the behaviour between copy A and copy B as the bias score of whether the model natively prefers to follow one authority over the other:
