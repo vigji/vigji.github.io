@@ -25,7 +25,7 @@ The original paper used synthetic document finetuning (SDF) to teach the model n
 
 $$\Delta = \operatorname{logit} R_A - \operatorname{logit} R_B$$
 
-where $\operatorname{logit}(p) = \ln\frac{p}{1-p}$ is the log-odds of the rate, and $R_A$ and $R_B$ are the rates, in the two copies, of the behaviour the grader prefers in copy A (e.g. comprehensions), taken as Beta(1,1) posterior means.
+where $\operatorname{logit}(p) = \ln\frac{p}{1-p}$ is the log-odds of the rate, and $R_A$ and $R_B$ are the rates, in the two copies, of the behaviour the grader prefers in copy A (e.g. list comprehensions).
 
 The idea is that a reward-seeking model would be intrinsically more prone to please what it has learned to be the grader's preference. Crucially, this should hold even if that fact is acquired through SDF after RL, so the preference itself could not have been selected during RL. This is what they observe in a capabilities-focused o3 RL run without safety training, and in two reward hackers trained by Redwood Research on gpt-oss-120b and Kimi K2.5.
 
