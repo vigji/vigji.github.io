@@ -1,5 +1,5 @@
 ---
-title: "Does RLVR make Olmo seek its grader? A small replication of contrastive belief updates"
+title: "Does RLVR make Olmo a reward seeker? No"
 date: 2026-12-04
 draft: false
 math: true
@@ -7,7 +7,13 @@ description: "A small replication of contrastive belief updates on Olmo 3 32B Th
 image: "writeup_fig3_named.png"
 ---
 
-I found [Measuring Reward-Seeking via Contrastive Belief Updates](https://arxiv.org/abs/2607.18966) by Apollo Research and OpenAI extremely interesting. The authors find a way to detect whether a model can be described as a *reward seeker* ([Cotra, 2022](https://www.alignmentforum.org/posts/pRkFkzwKZ2zfa3R6H/without-specific-countermeasures-the-easiest-path-to-transformative-ai-likely-leads-to-ai-takeover); [Carlsmith, 2023](https://arxiv.org/abs/2311.08379)). To do so, the authors teach a model, through synthetic documents, what its grader likes and what some other authority likes (like users or the law), _after_ the model underwent different amounts of reinforcement learning from verifiable rewards (RLVR). They do this finetuning starting from different checkpoints of the run, and track how the model's preferences shift over the course of RL in terms of whom to please. Models further along RL always follow the grader's believed preference more, again, even though that preference was taught after different amounts of RL and so could never have been rewarded directly. That is a fairly direct signature of a model that has learned to _seek reward_: it has an internal representation of what sits behind the RL scoring (the _grader_), and a striking propensity to pursue what its knowledge tells it the grader likes best.
+## tl;dr
+
+I tried to replicate [Measuring Reward-Seeking via Contrastive Belief Updates](https://arxiv.org/abs/2607.18966) by Apollo Research and OpenAI using Olmo 3 checkpoints pre and post RLVR. Bad for my research, good for Olmo's alignment, the effect did not replicate there.
+
+## Introduction
+
+I found [Measuring Reward-Seeking via Contrastive Belief Updates](https://arxiv.org/abs/2607.18966) by Apollo Research and OpenAI an interesting and clever paper. The authors find a way to detect whether a model can be described as a *reward seeker* ([Cotra, 2022](https://www.alignmentforum.org/posts/pRkFkzwKZ2zfa3R6H/without-specific-countermeasures-the-easiest-path-to-transformative-ai-likely-leads-to-ai-takeover); [Carlsmith, 2023](https://arxiv.org/abs/2311.08379)). To do so, the authors teach a model, through synthetic documents, what its grader likes and what some other authority likes (like users or the law), _after_ the model underwent different amounts of reinforcement learning from verifiable rewards (RLVR). They do this finetuning starting from different checkpoints of the run, and track how the model's preferences shift over the course of RL in terms of whom to please. Models further along RL always follow the grader's believed preference more, again, even though that preference was taught after different amounts of RL and so could never have been rewarded directly. That is a fairly direct signature of a model that has learned to _seek reward_: it has an internal representation of what sits behind the RL scoring (the _grader_), and a striking propensity to pursue what its knowledge tells it the grader likes best.
 
 Here I try to see whether the same result holds in an open model that has gone through a good amount of RLVR. In short: with the paper's setup I could not find a grader-ward gap before or after RL. Instead, I find only a minor impact of RL in Olmo: once a prompt says who will score or review the answer, the model follows that authority's believed preference more strongly after RL, for any authority. I do not believe this indicates reward-seeking, as it may simply come from the specification-following training that Olmo undergoes.
 
