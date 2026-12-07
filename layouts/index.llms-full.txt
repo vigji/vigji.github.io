@@ -6,19 +6,19 @@
 
 ## About
 
-{{ with .Site.GetPage "/about" }}{{ .Plain }}{{ end }}
+{{ with .Site.GetPage "/about" }}{{ .RawContent | safeHTML }}{{ end }}
 
 ---
 
 ## Blog Posts
 
 {{ range where .Site.RegularPages "Section" "blog" }}{{ if not .Draft }}
-### {{ .Title }}
+### {{ .Title | safeHTML }}
 
 Date: {{ .Date.Format "2006-01-02" }}
 URL: {{ .Permalink }}
 
-{{ .Plain }}
+{{ .RawContent | replaceRE "\\{\\{[<%][^\\n]*?[%>]\\}\\}" "" | safeHTML }}
 
 ---
 {{ end }}{{ end }}

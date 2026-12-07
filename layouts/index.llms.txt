@@ -2,9 +2,9 @@
 
 > {{ .Site.Params.description }}
 
-{{ with .Site.GetPage "/about" }}{{ .Plain }}{{ end }}
+{{ with .Site.GetPage "/about" }}{{ .RawContent | safeHTML }}{{ end }}
 
 ## Blog Posts
 
-{{ range where .Site.RegularPages "Section" "blog" }}{{ if not .Draft }}- [{{ .Title }}]({{ .Permalink }}): {{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 160 }}{{ end }}
+{{ range where .Site.RegularPages "Section" "blog" }}{{ if not .Draft }}- [{{ .Title | safeHTML }}]({{ .Permalink }}): {{ with .Description }}{{ . | safeHTML }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 160 | safeHTML }}{{ end }}
 {{ end }}{{ end }}

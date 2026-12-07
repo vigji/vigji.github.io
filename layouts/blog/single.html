@@ -23,11 +23,11 @@
   </nav>
   {{ end }}
 
-  <div class="post-subscribe">
-    <h3>Enjoyed this?</h3>
-    <p>Subscribe to get new articles in your inbox.</p>
-    {{ partial "aweber-form.html" . }}
-  </div>
-
 </article>
+
+<aside class="post-subscribe" role="complementary" aria-label="Newsletter signup">
+  <h3>Enjoyed this?</h3>
+  <p>Subscribe to get new articles in your inbox.</p>
+  {{ partial "aweber-form.html" . }}
+</aside>
 {{ end }}

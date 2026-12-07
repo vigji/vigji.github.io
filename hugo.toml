@@ -5,6 +5,7 @@ theme = "hugo-tufte"
 canonifyurls = false
 paginate = 10
 disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
 
 [markup]
   [markup.goldmark]
@@ -34,6 +35,9 @@ disableKinds = ["taxonomy", "term"]
   bluesky = "vigji.bsky.social"
   email = "luigi.petrucco@gmail.com"
   google_scholar = "FQDeRWQAAAAJ"
+  lesswrong = "vigji"
+  # orcid: set to your ORCID iD (e.g. "0000-0000-0000-0000") once confirmed; left empty = omitted from structured data
+  orcid = ""
 
 [taxonomies]
 
