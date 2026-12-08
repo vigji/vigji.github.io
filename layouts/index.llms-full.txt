@@ -10,6 +10,14 @@
 
 ---
 
+## CV
+
+- [CV / fact sheet]({{ "cv/" | absURL }}): current role, dated timeline, and research outputs with primary-source links.
+- [resume.json]({{ "resume.json" | absURL }}): structured CV (JSON Resume schema).
+- [CV (PDF)]({{ "cv.pdf" | absURL }})
+
+---
+
 ## Blog Posts
 
 {{ range where .Site.RegularPages "Section" "blog" }}{{ if not .Draft }}
