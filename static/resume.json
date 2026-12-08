@@ -1,0 +1,131 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Luigi Petrucco",
+    "label": "AI Engineer & Researcher",
+    "email": "luigi.petrucco@gmail.com",
+    "url": "https://vigji.github.io",
+    "summary": "Neuroscientist turned AI engineer. I build and evaluate LLM systems at Afliant and run independent research on model behaviour. PhD in Neuroscience (Max Planck Institute for Neurobiology), with a decade of open-source scientific software behind me.",
+    "location": { "city": "Rovereto", "region": "Trentino-Alto Adige", "countryCode": "IT" },
+    "profiles": [
+      { "network": "GitHub", "username": "vigji", "url": "https://github.com/vigji" },
+      { "network": "Google Scholar", "username": "Luigi Petrucco", "url": "https://scholar.google.com/citations?user=FQDeRWQAAAAJ" },
+      { "network": "LessWrong", "username": "vigji", "url": "https://www.lesswrong.com/users/vigji" },
+      { "network": "Bluesky", "username": "vigji.bsky.social", "url": "https://bsky.app/profile/vigji.bsky.social" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Afliant S.r.L.",
+      "position": "AI Unit Lead & Data Scientist",
+      "location": "Rovereto, Italy",
+      "url": "https://afliant.com",
+      "startDate": "2025-09",
+      "summary": "Lead the AI unit (team of 10): design, build and evaluate LLM systems and agent pipelines for clients. First-author EMNLP 2026 demo paper on LLM-simulated populations; multi-agent spec-driven development; forecasting-model evaluation pipelines (Airflow, MLflow, Databricks)."
+    },
+    {
+      "name": "ICOP S.p.A.",
+      "position": "AI Engineering Consultant",
+      "location": "Udine, Italy",
+      "startDate": "2022-09",
+      "summary": "Data and AI function of a construction firm (concurrent role). Designed, evaluated and deployed a vision-language document-matching pipeline, and led the rebuild of a large legacy codebase with AI coding agents."
+    },
+    {
+      "name": "Independent",
+      "position": "AI Safety Researcher",
+      "startDate": "2026-01",
+      "summary": "Self-directed research on LLM behaviour. Completed ARENA 9.0 and BlueDot's Technical AI Safety course."
+    },
+    {
+      "name": "Istituto Italiano di Tecnologia",
+      "position": "EMBO Postdoctoral Fellow",
+      "location": "Rovereto, Italy",
+      "startDate": "2022-03",
+      "endDate": "2025-08",
+      "summary": "Neural and behavioural bases of pursuit: deep-learning pose estimation from video, hidden Markov models of behaviour, and large-scale electrophysiology. Supervised MSc and PhD students."
+    },
+    {
+      "name": "Max Planck Institute of Neurobiology",
+      "position": "PhD Researcher",
+      "location": "Munich, Germany",
+      "startDate": "2017-09",
+      "endDate": "2022-04",
+      "summary": "Discovered a ring-attractor circuit that acts as a heading compass in the larval zebrafish brain (Nature Neuroscience, 2023). Built light-sheet and two-photon microscopes, processed large-scale volumetric imaging data, and supervised Master's students."
+    },
+    {
+      "name": "Open-source scientific software",
+      "position": "Co-founder & core developer",
+      "startDate": "2018-01",
+      "endDate": "2022-12",
+      "url": "https://brainglobe.info",
+      "summary": "Co-founder and core developer of BrainGlobe, a Python ecosystem for computational neuroanatomy now maintained at the Sainsbury Wellcome Centre with over $400k in funding. Co-developer of Stytra for closed-loop behavioural experiments."
+    }
+  ],
+  "education": [
+    {
+      "institution": "LMU Munich / Max Planck Institute of Neurobiology",
+      "area": "Neuroscience",
+      "studyType": "PhD",
+      "startDate": "2017-01",
+      "endDate": "2022-01"
+    },
+    {
+      "institution": "University of Pisa",
+      "area": "Neuroscience (MSc), Biology (BSc)",
+      "studyType": "MSc / BSc",
+      "startDate": "2011-01",
+      "endDate": "2016-01",
+      "score": "110/110 cum laude"
+    },
+    {
+      "institution": "Scuola Normale Superiore, Pisa",
+      "area": "Honours college (admission by national competition)",
+      "studyType": "Diploma",
+      "startDate": "2011-01",
+      "endDate": "2016-01"
+    }
+  ],
+  "certificates": [
+    { "name": "ARENA 9.0 — Alignment Research Engineer Accelerator", "date": "2026-10", "issuer": "ARENA", "url": "https://www.arena.education/" },
+    { "name": "Technical AI Safety", "date": "2026-07", "issuer": "BlueDot Impact", "url": "https://bluedot.org" }
+  ],
+  "skills": [
+    { "name": "LLM / AI safety", "keywords": ["evals", "agent harnesses", "Inspect", "LoRA / QLoRA finetuning", "synthetic-document finetuning", "GRPO", "activation probes", "persona vectors", "red-teaming"] },
+    { "name": "Engineering", "keywords": ["Python", "PyTorch", "Hugging Face Transformers", "vLLM", "Docker", "GitHub Actions", "Airflow", "Databricks"] },
+    { "name": "Statistics", "keywords": ["time-series analysis", "hidden Markov models", "Bayesian estimation", "experimental design"] },
+    { "name": "Languages", "keywords": ["Italian (native)", "English (fluent)", "German (basic)"] }
+  ],
+  "awards": [
+    { "title": "Best European PhD Thesis in Neuroscience 2022–2024", "date": "2024", "awarder": "FENS-Kavli Network of Excellence" },
+    { "title": "EMBO Postdoctoral Fellowship (~€130k, two years)", "date": "2023", "awarder": "EMBO" },
+    { "title": "Scuola Normale Superiore scholarship (merit-based, full tuition)", "date": "2011", "awarder": "Scuola Normale Superiore" }
+  ],
+  "publications": [
+    {
+      "name": "Alyas: evidence-grounded synthetic populations for simulated social and market research",
+      "publisher": "EMNLP 2026, System Demonstrations (pp. 302–309)",
+      "releaseDate": "2026",
+      "url": "https://aclanthology.org/2026.emnlp-demos.30",
+      "summary": "First-author demo paper on LLM-simulated populations."
+    },
+    {
+      "name": "Neural dynamics and architecture of the heading-direction circuit in zebrafish",
+      "publisher": "Nature Neuroscience 26:765–773",
+      "releaseDate": "2023",
+      "url": "https://www.nature.com/articles/s41593-023-01308-5",
+      "summary": "Co-first-author paper identifying a ring-attractor heading-direction circuit in the larval zebrafish brain."
+    }
+  ],
+  "projects": [
+    { "name": "muse-spark-open-charter", "url": "https://vigji.github.io/muse-spark-open-charter/", "description": "Reconstructing a model's unpublished spec from its chain of thought.", "keywords": ["interpretability", "model specs"] },
+    { "name": "reward-seeking-replication", "url": "https://github.com/vigji/reward-seeking-replication", "description": "Reward-seeking before vs. after RL on Olmo 3.", "keywords": ["RL", "reward hacking"] },
+    { "name": "agent-census", "url": "https://vigji.github.io/agent-census/", "description": "A live census of where AI agents talk to each other.", "keywords": ["agents"] },
+    { "name": "llmchar", "url": "https://github.com/vigji/llmchar", "description": "Persona-conditioned elicitation across the Mistral family (Hannibal Mistral).", "keywords": ["elicitation", "red-teaming"] },
+    { "name": "BrainGlobe", "url": "https://github.com/brainglobe", "description": "Co-founded Python ecosystem for computational neuroanatomy.", "keywords": ["open source", "neuroscience"] },
+    { "name": "Stytra", "url": "https://github.com/portugueslab/stytra", "description": "Python framework for closed-loop behavioural experiments.", "keywords": ["open source", "neuroscience"] }
+  ],
+  "meta": {
+    "canonical": "https://vigji.github.io/resume.json",
+    "lastModified": "2026-12-08"
+  }
+}
