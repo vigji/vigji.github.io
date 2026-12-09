@@ -21,14 +21,14 @@
       "location": "Rovereto, Italy",
       "url": "https://afliant.com",
       "startDate": "2025-09",
-      "summary": "Lead the AI unit (team of 10): design, build and evaluate LLM systems and agent pipelines for clients. First-author EMNLP 2026 demo paper on LLM-simulated populations; multi-agent spec-driven development; forecasting-model evaluation pipelines (Airflow, MLflow, Databricks)."
+      "summary": "Design, build and evaluate LLM systems and agent pipelines for clients. First-author EMNLP 2026 demo paper on LLM-simulated populations; multi-agent spec-driven development; forecasting-model evaluation pipelines (Airflow, MLflow, Databricks)."
     },
     {
       "name": "ICOP S.p.A.",
       "position": "AI Engineering Consultant",
       "location": "Udine, Italy",
       "startDate": "2022-09",
-      "summary": "Data and AI function of a construction firm (concurrent role). Designed, evaluated and deployed a vision-language document-matching pipeline, and led the rebuild of a large legacy codebase with AI coding agents."
+      "summary": "Data and AI function of a construction firm (concurrent role). Designed, evaluated and deployed a vision-language document-matching pipeline, and led the rebuild of a large legacy codebase with AI code factory approaches."
     },
     {
       "name": "Independent",
