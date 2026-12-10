@@ -1,6 +1,7 @@
 ---
 title: "You're subscribed"
 no_subscribe: true
+private: true
 ---
 
 Thanks for signing up! 
