@@ -1,0 +1,151 @@
+// ============================================================
+// Model transcripts: {{< chat >}} / {{< turn >}} / {{< hl >}}
+//
+// One convention for every post. Roles are told apart by type and
+// rule style, not by colour, so the blocks stay quiet on the page:
+//   user      upright serif, solid accent rule
+//   thinking  italic grey, dotted rule
+//   response  upright serif, faint rule
+//   prompt    monospace on the code background
+// Imported after custom.scss, whose variables it uses.
+// ============================================================
+
+.chat,
+.turn {
+    width: 55%;
+    box-sizing: border-box;
+}
+
+.chat {
+    margin: 1.8rem 0;
+
+    .turn {
+        width: 100%;
+        margin: 0 0 0.9rem 0;
+    }
+
+    .turn:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.chat-caption {
+    font-family: $sans;
+    font-size: 0.85rem;
+    color: $meta;
+    margin: 0 0 0.7rem 0;
+    overflow-wrap: anywhere;
+}
+
+.turn {
+    margin: 1.6rem 0;
+    padding: 0.1rem 0 0.1rem 1.1rem;
+    border-left: 2px solid $rule;
+}
+
+.turn-label {
+    font-family: $sans;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: $meta;
+    margin: 0 0 0.25rem 0;
+}
+
+.turn-body {
+    p,
+    li {
+        width: 100%;
+        font-size: 1.12rem;
+        line-height: 1.5;
+        margin: 0 0 0.65rem 0;
+    }
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+
+    ul,
+    ol {
+        width: 100%;
+        margin: 0 0 0.65rem 0;
+    }
+}
+
+.turn-user {
+    border-left-color: color-mix(in srgb, #{$link} 55%, #{$rule});
+}
+
+.turn-thinking {
+    border-left-style: dotted;
+
+    .turn-body {
+        font-style: italic;
+        color: $sidenote;
+    }
+}
+
+.turn-response {
+    border-left-color: color-mix(in srgb, #{$rule} 55%, #{$bg});
+}
+
+.turn-prompt {
+    padding: 0.8rem 1.1rem;
+    background: $code-bg;
+    border-radius: 0 2px 2px 0;
+
+    .turn-body p,
+    .turn-body li {
+        font-family: $mono;
+        font-size: 0.88rem;
+        line-height: 1.55;
+    }
+}
+
+// A passage singled out inside a turn (e.g. where the voice changes).
+.turn .hl {
+    color: $text;
+    background: color-mix(in srgb, #{$link} 11%, #{$bg});
+    padding: 0.05em 0;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+@media (max-width: 760px) {
+    .chat,
+    .turn {
+        width: 100%;
+    }
+}
+
+html.dark {
+    .chat-caption,
+    .turn-label {
+        color: $dark-meta;
+    }
+
+    .turn {
+        border-left-color: $dark-rule;
+    }
+
+    .turn-user {
+        border-left-color: color-mix(in srgb, #{$dark-link} 60%, #{$dark-rule});
+    }
+
+    .turn-thinking .turn-body {
+        color: $dark-sidenote;
+    }
+
+    .turn-response {
+        border-left-color: color-mix(in srgb, #{$dark-rule} 60%, #{$dark-bg});
+    }
+
+    .turn-prompt {
+        background: $dark-code-bg;
+    }
+
+    .turn .hl {
+        color: $dark-text;
+        background: color-mix(in srgb, #{$dark-link} 16%, #{$dark-bg});
+    }
+}

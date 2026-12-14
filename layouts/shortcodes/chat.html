@@ -1,0 +1,15 @@
+{{- /*
+  Groups consecutive {{< turn >}} blocks into one exchange.
+
+  caption: optional line above the turns (markdown allowed), e.g. model, surface, date.
+
+  {{< chat caption="claude.ai, extended thinking · 3 June 2026" >}}
+  {{< turn role="user" >}}…{{< /turn >}}
+  {{< turn role="thinking" >}}…{{< /turn >}}
+  {{< turn role="response" >}}…{{< /turn >}}
+  {{< /chat >}}
+*/ -}}
+<div class="chat">
+{{ with .Get "caption" }}<div class="chat-caption">{{ . | markdownify }}</div>{{ end }}
+{{ .Inner }}
+</div>

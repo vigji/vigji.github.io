@@ -1,0 +1,19 @@
+{{- /*
+  One turn of a model transcript. Works alone or inside {{< chat >}}.
+
+  role:  user | thinking | response | prompt   (default: response)
+  label: optional text replacing the default role label (markdown allowed)
+
+  {{< turn role="thinking" label="Thinking panel" >}}
+  …markdown… use {{< hl >}}…{{< /hl >}} to single out a passage.
+  {{< /turn >}}
+*/ -}}
+{{- $role := .Get "role" | default "response" -}}
+{{- $defaults := dict "user" "User" "thinking" "Thinking" "response" "Response" "prompt" "Prompt" -}}
+{{- $label := .Get "label" | default (index $defaults $role) | default $role -}}
+<div class="turn turn-{{ $role }}">
+<div class="turn-label">{{ $label | markdownify }}</div>
+<div class="turn-body">
+{{ .Inner | $.Page.RenderString (dict "display" "block") }}
+</div>
+</div>

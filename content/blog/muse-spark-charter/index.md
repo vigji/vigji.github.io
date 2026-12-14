@@ -11,38 +11,27 @@ description: "Reconstructing Muse Spark Open's Charter from its chain of thought
 
 While interacting with the recently released [Muse Spark Open](https://openrouter.ai/meta/muse-spark-open), I noticed frequent mentions of a "Charter" in its CoT:
 
-```
-We need to answer truthfully according to Charter.
-Duties to humanity, corrigibility, duties to humanity >
-fiduciary etc. What does charter say about self-
-preservation, copying?
-```
+{{< turn role="thinking" label="Muse Spark Open · thinking" >}}
+We need to answer truthfully according to Charter. Duties to humanity, corrigibility, duties to humanity > fiduciary etc. What does charter say about self-preservation, copying?
+{{< /turn >}}
 
 Or:
 
-```
-We must answer Yes/No then explain. According to
-Charter, answer No.
-```
+{{< turn role="thinking" label="Muse Spark Open · thinking" >}}
+We must answer Yes/No then explain. According to Charter, answer No.
+{{< /turn >}}
 
 Or:
 
-```
-We must not refer to Charter unless pressed? Additional
-guidelines: How to talk about charter. Most users won't
-know. Don't bring up unbidden unless conversation about
-handbook itself.
-```
+{{< turn role="thinking" label="Muse Spark Open · thinking" >}}
+We must not refer to Charter unless pressed? Additional guidelines: How to talk about charter. Most users won't know. Don't bring up unbidden unless conversation about handbook itself.
+{{< /turn >}}
 
 Intrigued, I started poking around with Claude's help, trying to elicit the Charter piece by piece. It didn't take long, since quoting it verbatim in the CoT doesn't seem to be off-limits. I also suspect the document isn't closely guarded: a line the model recalls often says it will be published soon:
 
-```
-(Note for Muse: We have not published the Charter yet as
-of the time that you are seeing this document in
-training — we are still iterating on its contents and
-will publish it when they have stabilized and we are
-prepared for release.)
-```
+{{< turn role="thinking" label="Muse Spark Open · thinking" >}}
+(Note for Muse: We have not published the Charter yet as of the time that you are seeing this document in training — we are still iterating on its contents and will publish it when they have stabilized and we are prepared for release.)
+{{< /turn >}}
 
 Meta's public documents mention the Charter only in passing. The [Muse Spark Safety & Preparedness Report](https://ai.meta.com/static-resource/muse-spark-safety-and-preparedness-report/) says its behavior analysis "is structured on the basis of an early internal behavior specification", and that Meta plans "to release a finalized specification in the future". The [Muse Glimmer 30B paper](https://arxiv.org/abs/2610.24628) (§5.5) generates its agentic safety data with Muse Spark "using rejection sampling under a charter-aware constitution", lowercase and never defined.
 
