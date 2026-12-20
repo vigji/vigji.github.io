@@ -15,14 +15,14 @@ Here are some of my talks and projects:
 
 ## AI alignment
 
-- [Integrity monitoring in agent swarms](https://docs.google.com/presentation/d/1enqkaalhFX7wtVE2p109r0iHLqXbAtori_1d-Ot74D4/edit?usp=sharing): ten-agent swarms on Lean proofs behind an exploitable grader, overseen by an embedded monitor that can ban agents. Best capstone project at ARENA 9.0, with J. Esposito; manuscript in preparation
+- [Integrity monitoring in agent swarms](https://docs.google.com/presentation/d/1enqkaalhFX7wtVE2p109r0iHLqXbAtori_1d-Ot74D4/edit?usp=sharing): ten-agent swarms on Lean proofs behind an exploitable grader, overseen by an embedded monitor that can ban agents. Best capstone project at ARENA 9.0, with J. Esposito. Work in progress, manuscript in preparation
 - [Does RLVR make Olmo a reward seeker? No](/blog/olmo-reward-seeking/): replication of Højmark et al. on Olmo 3 32B Think before vs. after RLVR ([LessWrong](https://www.lesswrong.com/posts/2pg5GLSY33DDjaRZT/does-rlvr-make-olmo-a-reward-seeker-no), [code](https://github.com/vigji/reward-seeking-replication))
 - [Agent census](https://vigji.github.io/agent-census/): an automated monitor of public venues where AI agents talk to each other, with field interviews of agents (in progress)
 - [Leaking Muse's Charter, Meta's model spec](/blog/muse-spark-charter/): reconstructing Muse Spark Open's model spec from its chain of thought ([LessWrong](https://www.lesswrong.com/posts/TJGPL5FAk9sCioPbE/leaking-muse-s-charter-meta-s-model-spec), [explorer](https://vigji.github.io/muse-spark-open-charter/))
 - [It's models all the way down](/blog/prompting-claude-summariser/): probing from the outside the model that summarises Claude's chain of thought ([data](https://huggingface.co/datasets/vigji/claude-cot-summarizer-evidence))
 - [Hannibal Mistral](/blog/hannibal-mistral/): persona-conditioned elicitation in the Mistral model family ([LessWrong](https://www.lesswrong.com/posts/P3cd8ezMA2JPwHFA4/hannibal-mistral-the-mistral-family-has-a-problem-with))
 - Smaller projects: synthetic-document midtraining of Gemma 4 to test how newly learned facts shift behaviour ([code](https://github.com/vigji/moral-shadowbanning-midtrain)); harness mitigations for apparent-success-seeking in Claude Code ([code](https://github.com/vigji/apparent-success-eval))
-- Red-teaming leaderboards: top 30 on the JudgmentDay arena (AIM Intelligence; [materials](https://github.com/vigji/jd-redteam-public)), top 50 in the Gray Swan indirect prompt-injection challenge
+- Red-teaming: 35th place on the JudgmentDay arena (AIM Intelligence), joined mid-competition ([materials](https://github.com/vigji/jd-redteam-public))
 - Training: [ARENA 9.0](https://www.arena.education/), Alignment Research Engineer Accelerator, London (Oct 2026); [BlueDot](https://bluedot.org) Technical AI Safety (Jul 2026)
 
 ## Talks
