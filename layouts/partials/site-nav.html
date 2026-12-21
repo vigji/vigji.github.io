@@ -1,8 +1,10 @@
-<nav class="site-nav">
-  <a href="/">Home</a>
-  <a href="/blog/">Blog</a>
-  <a href="/about/">About</a>
-  <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-    <span class="theme-toggle-icon"></span>
-  </button>
-</nav>
+<header class="bar wrap">
+  <a class="bar-home" href="/">Luigi Petrucco</a>
+  <nav>
+    {{- $here := .RelPermalink -}}
+    {{- range slice (slice "/blog/" "Writing") (slice "/about/" "About") (slice "/cv/" "CV") }}
+    <a href="{{ index . 0 }}"{{ if hasPrefix $here (index . 0) }} aria-current="page"{{ end }}>{{ index . 1 }}</a>
+    {{- end }}
+    <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">{{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}</button>
+  </nav>
+</header>

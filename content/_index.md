@@ -1,5 +1,6 @@
 ---
 title: "Luigi Petrucco"
+roles: ["AI engineer", "alignment researcher", "former neuroscientist"]
 ---
 
 AI Unit Lead & Data Scientist at [Afliant](https://afliant.com). Part-time AI alignment researcher, working on the behavior and ecology of language models.

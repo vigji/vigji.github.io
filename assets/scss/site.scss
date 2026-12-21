@@ -1,21 +1,9 @@
-// Import base Tufte styles from theme
-@import "tufte";
-@import "general";
+// Letterhead: the site's own stylesheet. The hugo-tufte theme still provides
+// shortcodes (figure, div, epigraph, newthought) but none of its CSS.
 
-// Pages
-@import "pages/footer";
-
-// Components
-@import "components/code-highlight";
-@import "components/toc";
-@import "components/nav";
-@import "components/brand";
-@import "components/meta";
-
-// Syntax highlighting (light)
+// Syntax highlighting colours for Chroma (from the theme, colours only)
 @import "syntax/highlight-light";
 
-// Custom overrides
 @import "custom";
 
 // Model transcripts (chat / turn shortcodes)

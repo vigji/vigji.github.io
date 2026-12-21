@@ -1,9 +1,10 @@
 {{ define "main" }}
-<article id="main">
-  <h1>{{ .Title }}</h1>
-
-  <section>{{ .Content }}</section>
-
-  {{ if not .Params.no_subscribe }}{{ partial "footer.html" . }}{{ end }}
-</article>
+<main id="main" class="wrap page{{ with .File }} page-{{ .ContentBaseName }}{{ end }}">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.dek }}<p class="dek">{{ . }}</p>{{ end }}
+  </header>
+  <article class="prose">{{ .Content }}</article>
+</main>
+{{ partial "footer.html" . }}
 {{ end }}

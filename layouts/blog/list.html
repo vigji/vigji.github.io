@@ -1,24 +1,23 @@
 {{ define "main" }}
-<article id="main">
-  <h1>{{ .Title }}</h1>
-  {{ with .Content }}
-  <section>{{ . }}</section>
-  {{ end }}
+<main id="main" class="wrap">
+  <header class="page-head">
+    <h1>Writing</h1>
+    {{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+  </header>
 
-  <section>
-    <ul class="blog-list">
+  {{ range .Pages.GroupByDate "2006" }}
+  <section class="year-group">
+    <h2 class="label">{{ .Key }}</h2>
+    <ul class="posts">
       {{ range .Pages }}
       <li>
-        <a class="post-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ with .Description }}
-        <p class="post-summary">{{ . }}</p>
-        {{ end }}
-        <span class="post-date">{{ .Date.Format "January 2, 2006" }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+        <div><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
       </li>
       {{ end }}
     </ul>
   </section>
-
-
-</article>
+  {{ end }}
+</main>
+{{ partial "footer.html" . }}
 {{ end }}

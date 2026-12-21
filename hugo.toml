@@ -31,11 +31,9 @@ enableRobotsTXT = true
   KaTeXCDN = "https://cdn.jsdelivr.net/npm"
   KaTeXVersion = "0.16.11"
   github = "vigji"
-  mastodon = "mastodon.social/@vigji"
   bluesky = "vigji.bsky.social"
   email = "luigi.petrucco@gmail.com"
   google_scholar = "FQDeRWQAAAAJ"
-  lesswrong = "vigji"
   orcid = "0000-0003-4001-0564"
 
 [taxonomies]

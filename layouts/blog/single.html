@@ -1,33 +1,22 @@
 {{ define "main" }}
-<article id="main">
-  <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
-  <div class="post-meta">
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-    <span class="post-reading-time">{{ .ReadingTime }} min read</span>
-  </div>
+<main id="main" class="wrap post">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time><span>{{ .ReadingTime }} min read</span></p>
+  </header>
 
-  <section>
+  <article class="prose">
     {{ .Content }}
-  </section>
+  </article>
 
   {{ $older := .PrevInSection }}{{ $newer := .NextInSection }}
   {{ if or $older $newer }}
-  <nav class="post-nav">
-    <div class="previous-post">
-      {{ with $older }}<a href="{{ .RelPermalink }}"><span class="post-nav-dir">← Previous</span><span class="post-nav-title">{{ .Title }}</span></a>{{ end }}
-    </div>
-    <div class="next-post">
-      {{ with $newer }}<a href="{{ .RelPermalink }}"><span class="post-nav-dir">Next →</span><span class="post-nav-title">{{ .Title }}</span></a>{{ end }}
-    </div>
+  <nav class="post-end" aria-label="More posts">
+    {{ with $older }}<a class="older" href="{{ .RelPermalink }}"><span>← Older</span>{{ .Title }}</a>{{ end }}
+    {{ with $newer }}<a class="newer" href="{{ .RelPermalink }}"><span>Newer →</span>{{ .Title }}</a>{{ end }}
   </nav>
   {{ end }}
-
-</article>
-
-<aside class="post-subscribe" role="complementary" aria-label="Newsletter signup">
-  <h3>Enjoyed this?</h3>
-  <p>Subscribe to get new articles in your inbox.</p>
-  {{ partial "aweber-form.html" . }}
-</aside>
+</main>
+{{ partial "footer.html" . }}
 {{ end }}

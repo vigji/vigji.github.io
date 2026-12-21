@@ -6,7 +6,9 @@ no_subscribe: true
 
 **AI Engineer & Researcher.** Neuroscientist turned AI engineer: I build and evaluate LLM systems at [Afliant](https://afliant.com) and run independent research on model behaviour. PhD in Neuroscience (LMU Munich / Max Planck Institute of Neurobiology), with a decade of open-source scientific software behind me.
 
-📄 [Download PDF](/cv.pdf) · [resume.json](/resume.json) · [GitHub](https://github.com/vigji) · [Google Scholar](https://scholar.google.com/citations?user=FQDeRWQAAAAJ) · [ORCID](https://orcid.org/0000-0003-4001-0564) · luigi.petrucco@gmail.com
+{{< links pdf="/cv.pdf" >}}
+
+<small>Also as [resume.json](/resume.json).</small>
 
 ## Timeline
 
@@ -22,9 +24,9 @@ no_subscribe: true
 |------|--------|-------|------|-------------|
 | 2026 | [Alyas: evidence-grounded synthetic populations](https://aclanthology.org/2026.emnlp-demos.30) | EMNLP 2026 (System Demonstrations) | First author | — |
 | 2026 | [Integrity monitoring in agent swarms](/arena-capstone-agent-swarms.pdf) (work in progress, manuscript in preparation) | ARENA 9.0 capstone, best project | Co-author, with J. Esposito | — |
-| 2026 | [Does RLVR make Olmo a reward-seeker?](https://www.lesswrong.com/posts/2pg5GLSY33DDjaRZT/does-rlvr-make-olmo-a-reward-seeker-no) | LessWrong | Sole author | [reward-seeking-replication](https://github.com/vigji/reward-seeking-replication) |
-| 2026 | [Leaking Muse's Charter](https://www.lesswrong.com/posts/TJGPL5FAk9sCioPbE/leaking-muse-s-charter-meta-s-model-spec) | LessWrong | Sole author | [explorer](https://vigji.github.io/muse-spark-open-charter/) |
-| 2026 | [Hannibal Mistral — persona-conditioned elicitation](https://www.lesswrong.com/posts/P3cd8ezMA2JPwHFA4/hannibal-mistral-the-mistral-family-has-a-problem-with) | LessWrong | Sole author | [llmchar](https://github.com/vigji/llmchar) |
+| 2026 | [Does RLVR make Olmo a reward-seeker?](/blog/olmo-reward-seeking/) | Blog | Sole author | [reward-seeking-replication](https://github.com/vigji/reward-seeking-replication) |
+| 2026 | [Leaking Muse's Charter](/blog/muse-spark-charter/) | Blog | Sole author | [explorer](https://vigji.github.io/muse-spark-open-charter/) |
+| 2026 | [Hannibal Mistral — persona-conditioned elicitation](/blog/hannibal-mistral/) | Blog | Sole author | [llmchar](https://github.com/vigji/llmchar) |
 | 2026 | [agent-census](https://vigji.github.io/agent-census/) | self-hosted | Sole author | [agent-census](https://github.com/vigji/agent-census) |
 | 2023 | [Neural dynamics of the heading-direction circuit in zebrafish](https://www.nature.com/articles/s41593-023-01308-5) | Nature Neuroscience 26:765–773 | Co-first author | — |
 

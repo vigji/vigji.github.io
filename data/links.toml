@@ -1,0 +1,40 @@
+# The one place every outbound profile link is defined.
+# primary: shown on the home page (with icons) and in the CV header.
+# secondary: footer only.
+# Also feeds the JSON-LD sameAs list in partials/header.html.
+
+[[primary]]
+name = "Email"
+icon = "mail"
+url = "mailto:luigi.petrucco@gmail.com"
+
+[[primary]]
+name = "CV"
+icon = "cv"
+url = "/cv/"
+
+[[primary]]
+name = "Scholar"
+icon = "scholar"
+url = "https://scholar.google.com/citations?user=FQDeRWQAAAAJ"
+profile = true
+
+[[primary]]
+name = "GitHub"
+icon = "github"
+url = "https://github.com/vigji"
+profile = true
+
+[[secondary]]
+name = "Bluesky"
+url = "https://bsky.app/profile/vigji.bsky.social"
+profile = true
+
+[[secondary]]
+name = "ORCID"
+url = "https://orcid.org/0000-0003-4001-0564"
+profile = true
+
+[[secondary]]
+name = "RSS"
+url = "/feed.xml"

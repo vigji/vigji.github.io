@@ -1,0 +1,6 @@
+{{- /* The home page's link row, for use inside content (CV page). Skips the link to the page it sits on. */ -}}
+<div class="reach">
+  {{- with .Get "pdf" }}<a class="btn" href="{{ . }}">{{ partial "icon.html" "download" }}PDF</a>{{ end }}
+  {{- range site.Data.links.primary }}{{ if ne .url $.Page.RelPermalink }}<a href="{{ .url }}">{{ partial "icon.html" .icon }}{{ .name }}</a>{{ end }}{{ end }}
+  <span class="addr">{{ site.Params.email }}</span>
+</div>

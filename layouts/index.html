@@ -1,35 +1,29 @@
 {{ define "main" }}
-<article id="main" class="home-page">
-  <section>
+<main id="main" class="wrap home">
+  <header class="intro">
     <h1>{{ .Site.Title }}</h1>
-
-    {{ with .Content }}
-    <div class="home-bio">
-      {{ . }}
+    {{ with .Params.roles }}<p class="roles">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+    <div class="bio">{{ .Content }}</div>
+    <div class="reach">
+      {{ range site.Data.links.primary }}<a href="{{ .url }}">{{ partial "icon.html" .icon }}{{ .name }}</a>{{ end }}
     </div>
-    {{ end }}
-
-    <nav class="home-links">
-      <a href="https://github.com/vigji">GitHub</a>
-      <a href="https://scholar.google.com/citations?user=FQDeRWQAAAAJ">Scholar</a>
-    </nav>
-  </section>
+  </header>
 
   {{ $posts := where .Site.RegularPages "Section" "blog" }}
-  {{ if $posts }}
-  <section class="recent-posts">
-    <h2>Recent writing</h2>
-    <ul>
-      {{ range first 5 $posts }}
+  {{ with $posts }}
+  <section class="block">
+    <h2 class="label">Recent writing</h2>
+    <ul class="posts">
+      {{ range first 5 . }}
       <li>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        <span class="post-date">{{ .Date.Format "January 2006" }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+        <div><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
       </li>
       {{ end }}
     </ul>
+    <a class="all" href="/blog/">All writing →</a>
   </section>
   {{ end }}
-
-  {{ partial "footer.html" . }}
-</article>
+</main>
+{{ partial "footer.html" . }}
 {{ end }}

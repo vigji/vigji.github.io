@@ -42,8 +42,9 @@
 
 {{/* --- JSON-LD --- */}}
 {{- $base := .Site.BaseURL -}}
-{{- $sameAs := slice (printf "https://github.com/%s" .Site.Params.github) "https://mastodon.social/@vigji" (printf "https://bsky.app/profile/%s" .Site.Params.bluesky) (printf "https://scholar.google.com/citations?user=%s" .Site.Params.google_scholar) (printf "https://www.lesswrong.com/users/%s" .Site.Params.lesswrong) -}}
-{{- with .Site.Params.orcid }}{{ $sameAs = $sameAs | append (printf "https://orcid.org/%s" .) }}{{ end -}}
+{{- $sameAs := slice -}}
+{{- range site.Data.links.primary }}{{ if .profile }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end -}}
+{{- range site.Data.links.secondary }}{{ if .profile }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end -}}
 {{- $person := dict
   "@type" "Person"
   "@id" (printf "%s#person" $base)
@@ -81,10 +82,10 @@
 <script>
 // Apply theme before paint to avoid flash
 (function() {
+  // Explicit choice wins; otherwise follow the OS.
   var s = localStorage.getItem('theme');
-  if (s === 'dark') {
-    document.documentElement.classList.add('dark');
-  }
+  var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (dark) document.documentElement.classList.add('dark');
 })();
 </script>
 {{ partial "head-includes.html" . }}

@@ -1,1025 +1,310 @@
 // ============================================================
-// Custom overrides for vigji.github.io
-// Libertinus Serif (body) + Libertinus Sans (headings/nav/meta)
+// vigji.github.io — "Letterhead"
+// One centred column, Libertinus Serif for reading, Libertinus Sans
+// for furniture (nav, dates, labels). Colours are CSS variables so
+// dark mode is a single block.
 // ============================================================
 
-// --- Font faces ---
+// --- Fonts ---
+@font-face { font-family: "Libertinus Serif"; src: url("/fonts/libertinus/libertinus-serif-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("/fonts/libertinus/libertinus-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Libertinus Serif"; src: url("/fonts/libertinus/libertinus-serif-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libertinus Sans"; src: url("/fonts/libertinus/libertinus-sans-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Libertinus Sans"; src: url("/fonts/libertinus/libertinus-sans-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-@font-face {
-    font-family: "Libertinus Serif";
-    src: url("/fonts/libertinus/libertinus-serif-regular.woff2") format("woff2");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
+$serif: "Libertinus Serif", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+$sans:  "Libertinus Sans", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+$mono:  ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+// --- Palette ---
+:root {
+    --bg: #fcfaf5;
+    --ink: #1d1a17;
+    --soft: #4a4440;
+    --muted: #8a8079;
+    --accent: #7a4e32;
+    --accent-strong: #4f3120;
+    --rule: #e4dbcf;
+    --wash: #f4eee4;
+    --code: #f3eee6;
+    color-scheme: light;
+}
+html.dark {
+    --bg: #1b1a18;
+    --ink: #e6e0d6;
+    --soft: #bdb5aa;
+    --muted: #8a8279;
+    --accent: #d4ae85;
+    --accent-strong: #ecd3b4;
+    --rule: #36312c;
+    --wash: #24221f;
+    --code: #262320;
+    color-scheme: dark;
 }
 
-@font-face {
-    font-family: "Libertinus Serif";
-    src: url("/fonts/libertinus/libertinus-serif-italic.woff2") format("woff2");
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
-}
+// Names used by transcript.scss; they resolve to the variables above,
+// so its own html.dark block just repeats the same values.
+$bg: var(--bg);           $dark-bg: var(--bg);
+$text: var(--ink);        $dark-text: var(--ink);
+$link: var(--accent);     $dark-link: var(--accent);
+$meta: var(--muted);      $dark-meta: var(--muted);
+$sidenote: var(--soft);   $dark-sidenote: var(--soft);
+$code-bg: var(--code);    $dark-code-bg: var(--code);
+$rule: var(--rule);       $dark-rule: var(--rule);
 
-@font-face {
-    font-family: "Libertinus Serif";
-    src: url("/fonts/libertinus/libertinus-serif-bold.woff2") format("woff2");
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-}
+$col: 40rem;          // reading column
+$note: 14rem;         // sidenote width
+$gap: 2.5rem;         // gutter between text and margin notes
+$wide: 960px;         // below this, Tufte margin notes collapse into tap-to-open notes
 
-@font-face {
-    font-family: "Libertinus Sans";
-    src: url("/fonts/libertinus/libertinus-sans-regular.woff2") format("woff2");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Libertinus Sans";
-    src: url("/fonts/libertinus/libertinus-sans-bold.woff2") format("woff2");
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-}
-
-// --- Font stacks ---
-
-$serif: "Libertinus Serif", "Linux Libertine", Palatino, "Palatino Linotype",
-        "Book Antiqua", Georgia, serif;
-$sans:  "Libertinus Sans", "Linux Biolinum", "Gill Sans", "Gill Sans MT",
-        Calibri, sans-serif;
-$mono:  Consolas, "Liberation Mono", Menlo, Courier, monospace;
-
-// Override ET Book old-style numeral class with Libertinus onum feature
-.numeral {
-    font-family: $serif;
-    font-variant-numeric: oldstyle-nums;
-    font-feature-settings: "onum";
-}
-
-// --- Color palette ---
-
-$bg:          #fefcf8;
-$text:        #111111;
-$link:        #6b4c3b;
-$link-hover:  #3d2b1f;
-$meta:        #777777;
-$sidenote:    #555555;
-$code-bg:     #f5f2ed;
-$rule:        #ccbfb3;
-
-// --- Base overrides ---
-
-html {
-    font-size: 16px;
-}
-
+// --- Base ---
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 body {
-    background-color: $bg;
-    color: $text;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
     font-family: $serif;
-    line-height: 1.5;
-}
-
-.dot-field-bg {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 900px;
-    height: 700px;
-    background-image: url("/dot-field.svg");
-    background-repeat: no-repeat;
-    background-position: top right;
-    background-size: 900px 700px;
-    pointer-events: none;
-    z-index: -1;
-}
-
-// --- Headings: sans-serif ---
-
-h1, h2, h3, h4 {
-    font-family: $sans;
-    font-weight: normal;
-}
-
-h1 {
-    font-size: 2.2rem;
-    margin-bottom: 0.3rem;
-}
-
-h2 {
-    font-size: 1.85rem;
-    font-style: normal;
-}
-
-h3 {
-    // must stay clearly larger than article body text (1.35rem) so subsections read as headers
-    font-size: 1.5rem;
-    font-style: normal;
-}
-
-// --- Links ---
-
-a, a:link {
-    color: $link;
-    text-decoration: none;
-}
-
-a:hover {
-    color: $link-hover;
-    text-decoration: underline;
-}
-
-a:visited {
-    color: $link;
-}
-
-// --- Site navigation: top-right, all pages ---
-
-.site-nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    z-index: 100;
-    background: $bg;
-    padding: 0.8rem 2rem 0.8rem 1.5rem;
-    border-bottom-left-radius: 4px;
-    box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.06);
-
-    a {
-        font-family: $sans;
-        color: $meta;
-        margin-left: 1.5rem;
-        font-variant: small-caps;
-        letter-spacing: 0.05em;
-        font-size: 1.1rem;
-
-        &:hover {
-            color: $link-hover;
-        }
-    }
-}
-
-// --- Navigation: sans (general) ---
-
-nav {
-    a {
-        font-family: $sans;
-        color: $link;
-    }
-}
-
-// --- Sidenotes and margin notes ---
-
-.sidenote,
-.marginnote {
-    color: $sidenote;
-    font-family: $serif;
-}
-
-.marginnote img {
-    width: 90%;
-    display: block;
-    margin-bottom: 0.4rem;
-}
-
-// --- Sidenote numbers: superscript style ---
-
-label.sidenote-number {
-    top: 0;
-    left: 0;
-
-    sup {
-        font-size: 0.75rem;
-        color: $link;
-    }
-}
-
-span.sidenote-number {
-    sup {
-        font-size: 0.75rem;
-        color: $link;
-        margin-right: 0.3rem;
-    }
-}
-
-// --- Code blocks ---
-
-pre,
-code {
-    font-family: $mono;
-    background-color: $code-bg;
-}
-
-pre {
-    padding: 1rem;
-    border-radius: 3px;
-    overflow-x: auto;
-}
-
-code {
-    padding: 0.1em 0.3em;
-    border-radius: 2px;
-    font-size: 0.85em;
-}
-
-pre code {
-    padding: 0;
-    background: none;
-}
-
-// --- Horizontal rules ---
-
-hr {
-    border: 0;
-    border-top: 1px solid $rule;
-}
-
-// --- Metadata: sans ---
-
-.content-meta,
-.page-date,
-.subtitle,
-time {
-    font-family: $sans;
-    color: $meta;
-}
-
-// --- Post header ---
-
-.post-description {
-    font-family: $serif;
-    font-style: italic;
-    font-size: 1.25rem;
-    color: $sidenote;
-    margin-top: -0.3rem;
-    margin-bottom: 0.8rem;
-}
-
-.post-meta {
-    font-family: $sans;
-    color: $meta;
-    margin-bottom: 2rem;
-
-    time {
-        font-size: 1rem;
-        display: block;
-    }
-
-    .post-reading-time {
-        font-size: 0.9rem;
-        display: block;
-        margin-top: 0.15rem;
-    }
-}
-
-// --- Article hero image ---
-
-// --- Article hero image ---
-
-// --- Named figure sizes (use via class= parameter in figure shortcode) ---
-// Usage: {{< figure src="img.jpg" class="img-sm" >}}
-// img-sm:   ~35% of text column
-// img-md:   ~55% of text column
-// img-lg:   ~80% of text column
-// img-full: full text column width
-
-article figure.img-sm   img { width: 35%; display: block; margin: 0 auto; }
-article figure.img-md   img { width: 55%; display: block; margin: 0 auto; }
-article figure.img-lg   img { width: 80%; display: block; margin: 0 auto; }
-article figure.img-full img { width: 100%; display: block; }
-
-article figure.hero-img {
-    max-width: 55%;
-    width: 55%;
-
-    img {
-        width: 80%;
-        display: block;
-        margin: 0 auto;
-    }
-}
-
-// Hero variant whose artwork fills the full text column (img edge-to-edge)
-article figure.hero-fill {
-    img {
-        width: 100%;
-    }
-}
-
-// --- Article closing image ---
-
-article figure.closing-img {
-    max-width: 55%;
-    width: 55%;
-
-    img {
-        width: 90%;
-        display: block;
-        margin: 0 auto;
-    }
-}
-
-// --- KaTeX math styling ---
-
-.katex-display {
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.5rem 0;
-    font-size: 1rem;
-}
-
-article .katex {
-    font-size: 0.95em;
-}
-
-article .katex-display .katex {
-    font-size: 1.1em;
-}
-
-// --- Article typography ---
-
-article {
-    p {
-        font-size: 1.35rem;
-        line-height: 1.5;
-        font-family: $serif;
-    }
-
-    li {
-        font-size: 1.35rem;
-        line-height: 1.5;
-        font-family: $serif;
-    }
-}
-
-// --- Full-width lists (match the text column, not Tufte's narrow 45%) ---
-// Usage: wrap a markdown list between {{< div class="list-wide" >}} … {{< div "end" >}}
-
-.list-wide ul,
-.list-wide ol {
-    width: 55%;
-    box-sizing: border-box;
-    -webkit-padding-start: 1.6rem;
-    -webkit-padding-end: 0;
-    padding-inline-start: 1.6rem;
-    padding-inline-end: 0;
-}
-
-// --- Prompt / transcript boxes (LW-style framed quote) ---
-// Usage: wrap content between {{< promptbox >}} … {{< /promptbox >}}
-
-.promptbox {
-    width: 55%;
-    box-sizing: border-box;
-    margin: 1.6rem 0;
-    padding: 0.9rem 1.3rem;
-    background: color-mix(in srgb, #{$link} 4%, #{$bg});
-    border-left: 3px solid color-mix(in srgb, #{$link} 45%, #{$rule});
-    border-radius: 2px;
-
-    p {
-        width: 100%;
-        font-size: 1.12rem;
-        line-height: 1.5;
-        margin: 0 0 0.7rem 0;
-    }
-
-    p:last-child {
-        margin-bottom: 0;
-    }
-
-    em {
-        color: $sidenote;
-    }
-}
-
-// --- Homepage styles ---
-
-.home-bio {
-    font-size: 1.1rem;
-    max-width: 46rem;
+    font-size: 1.1875rem;          // 19px
     line-height: 1.55;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    text-rendering: optimizeLegibility;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
 
-    // theme sets section > p to 55%, which made the bio a narrow column
-    p {
-        width: 100%;
+.wrap { max-width: $col + 3rem; margin: 0 auto; padding: 0 1.5rem; }
+
+.icon { width: 1em; height: 1em; vertical-align: -0.14em; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+// --- Bar ---
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.6rem; font-family: $sans; font-size: .95rem; }
+.bar-home { color: var(--ink); }
+.bar-home:hover { color: var(--accent); text-decoration: none; }
+.bar nav { display: flex; gap: 1.4rem; align-items: center; }
+.bar nav a { color: var(--muted); }
+.bar nav a:hover { color: var(--ink); text-decoration: none; }
+.bar nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--accent); }
+.theme-toggle { background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); font: inherit; line-height: 1; }
+.theme-toggle:hover { color: var(--ink); }
+.theme-toggle .icon-moon { display: none; }
+html.dark .theme-toggle .icon-sun { display: none; }
+html.dark .theme-toggle .icon-moon { display: inline; }
+
+// --- Headings and small furniture ---
+h1, h2, h3, h4 { font-family: $serif; font-weight: 400; color: var(--ink); }
+h1 { font-size: 2.9rem; line-height: 1.08; letter-spacing: -.01em; margin: 0 0 .7rem; }
+.label { font-family: $sans; font-size: .8rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.1rem; }
+.page-head { padding: 5rem 0 1.8rem; }
+.dek { font-style: italic; color: var(--soft); font-size: 1.2rem; line-height: 1.45; margin: 0 0 1rem; }
+.meta { font-family: $sans; font-size: .9rem; color: var(--muted); font-variant-numeric: lining-nums; margin: 0; }
+.meta span::before { content: "·"; margin: 0 .5em; color: var(--rule); }
+
+// --- Home ---
+.intro { padding: 5.5rem 0 0; }
+.roles { font-family: $sans; color: var(--muted); font-size: .98rem; margin: 0 0 2.2rem; }
+.roles span + span::before { content: "·"; margin: 0 .5em; color: var(--rule); }
+.bio p:first-child { font-size: 1.22rem; line-height: 1.5; }
+.bio p + p { color: var(--soft); }
+
+.reach {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
+    margin: 2rem 0 0; padding: 1rem 0;
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    font-family: $sans; font-size: .98rem;
+    a { display: inline-flex; align-items: center; gap: .42rem; color: var(--ink); }
+    a .icon { color: var(--accent); }
+    a:hover { color: var(--accent); text-decoration: none; }
+    .addr { margin-left: auto; color: var(--muted); font-size: .9rem; user-select: all; }
+}
+
+.block { margin: 4.5rem 0 0; }
+.all { display: inline-block; margin-top: 1rem; font-family: $sans; font-size: .95rem; }
+
+// Post lists (home + writing)
+.posts {
+    list-style: none; margin: 0; padding: 0;
+    li { display: grid; grid-template-columns: 5.2rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+    li:last-child { border-bottom: 1px solid var(--rule); }
+    time { font-family: $sans; font-size: .85rem; color: var(--muted); padding-top: .3rem; font-variant-numeric: lining-nums tabular-nums; }
+    a { font-size: 1.15rem; color: var(--ink); }
+    a:hover { color: var(--accent); text-decoration: none; }
+    p { margin: .1rem 0 0; color: var(--muted); font-size: .98rem; font-style: italic; }
+}
+.year-group { margin-bottom: 2.6rem; }
+
+// --- Prose: posts, About, CV ---
+.prose {
+    h2 { font-size: 1.6rem; line-height: 1.25; margin: 2.8rem 0 .8rem; }
+    h3 { font-size: 1.25rem; font-style: italic; margin: 2.2rem 0 .6rem; }
+    p, li { hyphens: auto; -webkit-hyphens: auto; }
+    ul, ol { padding-left: 1.25rem; margin: 0 0 1.2rem; }
+    li { margin: 0 0 .5rem; }
+    li::marker { color: var(--accent); }
+    a { border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+    a:hover { text-decoration: none; border-bottom-color: currentColor; }
+    small { font-size: .88rem; color: var(--muted); }
+    blockquote { margin: 1.6rem 0; padding: 0 0 0 1.2rem; border-left: 2px solid var(--rule); color: var(--soft); }
+    strong { font-weight: 700; }
+}
+.post .prose { font-size: 1.35rem; line-height: 1.5; }
+.post .prose h2 { font-size: 1.7rem; }
+
+// Code
+code, pre { font-family: $mono; }
+code { font-size: .8em; background: var(--code); padding: .1em .3em; border-radius: 3px; }
+pre { font-size: .9rem; line-height: 1.5; background: var(--code) !important; padding: 1rem 1.1rem; border-radius: 4px; overflow-x: auto; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.highlight { margin: 1.5rem 0; }
+
+// Tables (CV)
+.prose table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1rem 0 1.5rem; font-variant-numeric: lining-nums; }
+.prose th { font-family: $sans; font-weight: 400; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: .4rem .6rem .4rem 0; border-bottom: 1px solid var(--rule); }
+.prose td { padding: .55rem .6rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.table-scroll { overflow-x: auto; }
+
+// Figures
+.prose figure { margin: 2.2rem 0; }
+.prose figure img { display: block; width: 100%; border-radius: 2px; }
+.prose figure.hero-img { margin: 0 0 2.2rem; }
+.prose figure.hero-img img { width: 70%; margin: 0 auto; }
+.prose figure.hero-fill img, .prose figure.img-full img { width: 100%; }
+.prose figure.closing-img img { width: 60%; margin: 0 auto; }
+.prose figure.img-sm img { width: 35%; margin: 0 auto; }
+.prose figure.img-md img { width: 55%; margin: 0 auto; }
+.prose figure.img-lg img { width: 80%; margin: 0 auto; }
+.prose figcaption { font-size: .92rem; color: var(--soft); margin-top: .6rem; }
+.prose figure.fullwidth { width: calc(100% + #{$gap + $note}); max-width: calc(100vw - 3rem); }
+
+// --- Tufte layout for blog posts ---
+// Text column on the left, a permanent right margin for sidenotes and figure
+// captions; the bar and footer span text + margin so the page reads as one unit.
+.tufte .wrap { max-width: $col + $gap + $note + 3rem; }
+.tufte .page-head, .tufte .prose, .tufte .post-end { max-width: $col; }
+.tufte .prose figure:not(.fullwidth) .marginnote { margin-top: 0; }
+
+// Epigraph, newthought
+.epigraph { margin: 0 0 2.4rem; }
+.epigraph blockquote { border: 0; padding: 0; margin: 0; font-style: italic; color: var(--soft); }
+.epigraph blockquote p { margin: 0 0 .4rem; }
+.epigraph footer { font-family: $sans; font-style: normal; font-size: .88rem; color: var(--muted); }
+.epigraph footer::before { content: "— "; }
+.newthought { font-variant: small-caps; letter-spacing: .04em; font-size: 1.08em; }
+
+// Lists and prompt boxes that used to break out of Tufte's 55% column
+.list-wide ul, .list-wide ol { width: auto; }
+.promptbox {
+    margin: 1.6rem 0; padding: .9rem 1.2rem; background: var(--wash); border-left: 2px solid var(--accent); border-radius: 0 4px 4px 0;
+    p { font-size: 1.05rem; margin: 0 0 .7rem; }
+    p:last-child { margin: 0; }
+    em { color: var(--soft); }
+}
+
+// --- Sidenotes & margin notes ---
+// Markup (shortcodes): label.margin-toggle + input.margin-toggle + span.sidenote|marginnote
+input.margin-toggle { display: none; }
+label.margin-toggle:not(.sidenote-number) { display: none; }   // marginnote "⊕" only on narrow screens
+label.sidenote-number { display: inline; cursor: pointer; }
+label.sidenote-number sup, .sidenote .sidenote-number sup { font-family: $sans; font-size: .7em; color: var(--accent); line-height: 0; font-variant-numeric: lining-nums; }
+.sidenote .sidenote-number sup { margin-right: .3rem; }
+.sidenote, .marginnote {
+    float: right; clear: right;
+    width: $note; margin-right: -($note + $gap); margin-top: .25rem; margin-bottom: 1rem;
+    font-size: .88rem; line-height: 1.42; color: var(--soft); font-style: normal;
+    hyphens: auto; -webkit-hyphens: auto;
+    a { border-bottom: 0; }
+    img { margin: .3rem 0; }
+}
+@media (max-width: $wide) {
+    label.margin-toggle:not(.sidenote-number) { display: inline; color: var(--accent); cursor: pointer; font-family: $sans; }
+    .sidenote, .marginnote { display: none; }
+    .margin-toggle:checked + .sidenote,
+    .margin-toggle:checked + .marginnote {
+        display: block; float: none; width: auto; margin: .6rem 0 1rem 1rem;
+        padding: .2rem 0 .2rem .9rem; border-left: 2px solid var(--rule);
     }
 }
 
-.home-links {
-    margin: 1.5rem 0;
-
-    a {
-        font-family: $sans;
-        font-variant: small-caps;
-        letter-spacing: 0.05em;
-        font-size: 0.95rem;
-        margin-right: 1.5rem;
-        color: $link;
-
-        &:hover {
-            color: $link-hover;
-        }
-    }
+// --- Post end ---
+.post-end {
+    margin: 3.5rem 0 0; padding: 1.3rem 0 0; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; gap: 2rem; font-family: $sans; font-size: .95rem;
+    a { color: var(--ink); display: flex; flex-direction: column; gap: .2rem; max-width: 48%; line-height: 1.3; }
+    a span { color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+    a.newer { text-align: right; margin-left: auto; }
+    a:hover { color: var(--accent); text-decoration: none; }
 }
 
-.recent-posts {
-    margin-top: 3rem;
-
-    h2 {
-        font-family: $sans;
-        font-variant: small-caps;
-        letter-spacing: 0.05em;
-    }
-
-    ul {
-        list-style: none;
-        padding: 0;
-    }
-
-    li {
-        margin-bottom: 0.5rem;
-        font-size: 1.5rem;
-    }
-
-    .post-date {
-        font-family: $sans;
-        color: $meta;
-        font-size: 0.85rem;
-        margin-left: 0.5rem;
-    }
-}
-
-// --- Blog list ---
-
-.blog-list {
-    list-style: none;
-    padding: 0;
-
-    li {
-        margin-bottom: 1.5rem;
-    }
-
-    .post-title {
-        font-size: 1.5rem;
-    }
-
-    .post-date {
-        display: block;
-        font-family: $sans;
-        color: $meta;
-        font-size: 0.8rem;
-        margin-top: 0.2rem;
-    }
-
-    .post-summary {
-        color: $sidenote;
-        font-size: 0.9rem;
-        margin-top: 0.25rem;
-        margin-bottom: 0.1rem;
-        width: 100%;
-        hyphens: none;
-    }
-}
-
-// --- Cookie consent banner ---
-
-#cookie-banner {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 200;
-    background: $bg;
-    border-top: 1px solid $rule;
-    padding: 0.7rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-family: $sans;
-    font-size: 0.85rem;
-    color: $meta;
-
-    button {
-        font-family: $sans;
-        font-size: 0.8rem;
-        padding: 0.3rem 0.8rem;
-        border: 1px solid $rule;
-        background: none;
-        cursor: pointer;
-        color: $meta;
-
-        &:hover {
-            background: $link;
-            color: $bg;
-            border-color: $link;
-        }
-    }
-}
-
-// --- Footer: consistent sans ---
-
+// --- Footer ---
 .page-footer {
-    font-family: $sans;
+    margin-top: 5rem; padding-top: 1.6rem; padding-bottom: 3rem;
+    font-family: $sans; font-size: .9rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; justify-content: space-between; align-items: center;
+    position: relative;
+    &::before { content: ""; position: absolute; top: 0; left: 1.5rem; right: 1.5rem; border-top: 1px solid var(--rule); }
+    a { color: var(--muted); }
+    a:hover { color: var(--ink); }
+    .sep { margin: 0 .5em; color: var(--rule); }
 }
-
-.page-footer-menu {
-    font-family: $sans;
-    font-size: 1rem;
-    list-style: none;
-    padding: 0;
-    display: flex;
-    gap: 1.5rem;
-
-    li {
-        font-family: $sans;
-    }
-
-    a {
-        font-family: $sans;
-        color: $meta;
-
-        &:hover {
-            color: $link-hover;
-        }
-    }
-}
-
-// --- Previous / next post navigation ---
-
-.post-nav {
-    width: 55%;
-    box-sizing: border-box;
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-    margin: 3rem 0 1rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid $rule;
-}
-
-.previous-post,
-.next-post {
-    font-family: $sans;
-    font-size: 1rem;
-    max-width: 48%;
-
-    a {
-        color: $meta;
-        display: flex;
-        flex-direction: column;
-        gap: 0.2rem;
-
-        &:hover {
-            color: $link-hover;
-            text-decoration: none;
-
-            .post-nav-title {
-                text-decoration: underline;
-            }
-        }
-    }
-
-    .post-nav-dir {
-        font-variant: small-caps;
-        letter-spacing: 0.05em;
-        font-size: 0.8rem;
-        color: $meta;
-    }
-
-    .post-nav-title {
-        font-size: 1.05rem;
-        color: $link;
-        line-height: 1.25;
-    }
-}
-
-.next-post {
-    text-align: right;
-    margin-left: auto;
-
-    a { align-items: flex-end; }
-}
-
-// --- Subscribe form ---
-
 .subscribe-form {
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid $rule;
-
-    // AWeber structural reset — flatten nested divs into a flex row
-    .af-form-wrapper,
-    .af-form { display: contents; }
-
-    .af-body {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0;
-    }
-
-    .af-element {
-        margin: 0;
-        padding: 0;
-    }
-
-    .af-textWrap { display: contents; }
-    .af-clear    { display: none; }
-
-    .buttonContainer { padding: 0; }
-
-    .privacyPolicy {
-        width: 100%;
-        p { margin: 0; }
-        a {
-            font-family: $sans;
-            font-size: 0.72rem;
-            color: $meta;
-        }
-    }
-
-    p {
-        font-family: $sans;
-        font-variant: small-caps;
-        letter-spacing: 0.05em;
-        color: $meta;
-        width: 100%;
-    }
-
-    input[type="email"] {
-        font-family: $sans;
-        font-size: 0.9rem;
-        padding: 0.4rem 0.6rem;
-        border: 1px solid $rule;
-        background: $bg;
-        width: 16rem;
-        max-width: 100%;
-        // override AWeber !important rules
-        box-sizing: border-box;
-    }
-
-    input[type="submit"] {
-        font-family: $sans;
-        font-size: 0.9rem;
-        padding: 0.4rem 1rem;
-        background: $link;
-        color: $bg;
-        border: none;
-        cursor: pointer;
-
-        &:hover {
-            background: $link-hover;
-        }
-    }
-}
-
-// --- End-of-post subscribe block ---
-
-.post-subscribe {
-    margin-top: 3rem;
-    padding: 1.5rem 2rem;
-    background: color-mix(in srgb, #{$link} 5%, #{$bg});
-    border-left: 3px solid $link;
-
-    h3 {
-        font-family: $sans;
-        font-variant: small-caps;
-        letter-spacing: 0.05em;
-        font-size: 1rem;
-        margin: 0 0 0.5rem 0;
-        color: $link;
-    }
-
-    p {
-        font-family: $sans;
-        font-size: 0.95rem;
-        color: $meta;
-        margin: 0 0 1rem 0;
-    }
-
-    // AWeber structural reset
-    .af-form-wrapper,
-    .af-form { display: contents; }
-
-    .af-body {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0;
-        margin-top: 0.75rem;
-    }
-
+    display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem;
+    .subscribe-label { color: var(--muted); }
+    // AWeber structural reset — flatten its nested divs into one row
+    .af-form-wrapper, .af-form { display: contents; }
+    .af-body { display: flex; align-items: center; gap: .4rem; padding: 0; }
     .af-element { margin: 0; padding: 0; }
     .af-textWrap { display: contents; }
-    .af-clear    { display: none; }
-    .buttonContainer { padding: 0; }
-
-    .privacyPolicy {
-        width: 100%;
-        p { margin: 0; }
-        a {
-            font-family: $sans;
-            font-size: 0.72rem;
-            color: $meta;
-        }
-    }
-
-    input[type="email"] {
-        font-family: $sans;
-        font-size: 0.9rem;
-        padding: 0.4rem 0.6rem;
-        border: 1px solid $rule;
-        background: $bg;
-        width: 16rem;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-    input[type="submit"] {
-        font-family: $sans;
-        font-size: 0.9rem;
-        padding: 0.4rem 1rem;
-        background: $link;
-        color: $bg;
-        border: none;
-        cursor: pointer;
-
-        &:hover {
-            background: $link-hover;
-        }
-    }
+    .af-clear, .privacyPolicy { display: none; }
+    input[type="email"] { font: inherit; font-size: .88rem; padding: .35rem .6rem; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); border-radius: 3px; width: 12.5rem; max-width: 100%; }
+    input[type="submit"] { font: inherit; font-size: .88rem; padding: .36rem .85rem; border: 0; background: var(--accent); color: var(--bg); border-radius: 3px; cursor: pointer; }
+    input[type="submit"]:hover { background: var(--accent-strong); }
 }
 
-// ============================================================
-// Theme toggle button
-// ============================================================
+// --- KaTeX ---
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: .5rem 0; }
+.prose .katex { font-size: 1em; }
 
-.theme-toggle {
-    background: none;
-    border: none;
-    cursor: pointer;
-    margin-left: 1.5rem;
-    padding: 0;
-    vertical-align: middle;
-    line-height: 1;
+// --- Dark-mode image handling (monochrome illustrations only) ---
+html.dark .prose .hero-img img,
+html.dark .prose .closing-img img { filter: invert(.92) brightness(1.05); }
+html.dark .prose figure:not(.hero-img):not(.closing-img) img { filter: brightness(.9); }
+
+// --- Cookie banner ---
+#cookie-banner {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: var(--bg); border-top: 1px solid var(--rule);
+    padding: .7rem 1.5rem; display: flex; align-items: center; justify-content: center; gap: 1rem;
+    font-family: $sans; font-size: .85rem; color: var(--muted);
+    button { font: inherit; padding: .25rem .8rem; border: 1px solid var(--rule); background: none; cursor: pointer; color: var(--muted); border-radius: 3px; }
+    button:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 }
 
-.theme-toggle-icon {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    font-size: 0.95rem;
-    color: $meta;
-
-    &::after {
-        content: "☀\FE0E";
-    }
+// --- Small screens ---
+@media (max-width: 560px) {
+    body { font-size: 1.125rem; }
+    .post .prose { font-size: 1.15rem; }
+    .intro, .page-head { padding-top: 3rem; }
+    h1 { font-size: 2.25rem; }
+    .bar nav { gap: 1.1rem; }
+    .posts li { grid-template-columns: 1fr; gap: .1rem; }
+    .posts time { padding: 0; }
+    .reach .addr { display: none; }
+    .prose figure.hero-img img { width: 90%; }
 }
 
-// ============================================================
-// Dark mode — applied via .dark class on <html>
-// ============================================================
+// --- Heading anchors (theme render hook): visible only on hover ---
+.prose .heading-anchor { border: 0; margin-left: .3em; color: var(--muted); font-family: $sans; font-size: .7em; opacity: 0; transition: opacity .15s; }
+.prose h2:hover .heading-anchor, .prose h3:hover .heading-anchor, .prose .heading-anchor:focus { opacity: 1; }
 
-$dark-bg:        #1c1b1a;
-$dark-text:      #d5d0c8;
-$dark-link:      #c4a882;
-$dark-link-hover:#e2cdb3;
-$dark-meta:      #8a8580;
-$dark-sidenote:  #9a9590;
-$dark-code-bg:   #2a2725;
-$dark-rule:      #3d3832;
-
-html.dark {
-    body {
-        background-color: $dark-bg;
-        color: $dark-text;
-    }
-
-    a, a:link, a:visited {
-        color: $dark-link;
-    }
-
-    a:hover {
-        color: $dark-link-hover;
-    }
-
-    h1, h2, h3, h4 {
-        color: $dark-text;
-    }
-
-    .site-nav {
-        background: $dark-bg;
-        box-shadow: -1px 1px 4px rgba(0, 0, 0, 0.3);
-
-        a {
-            color: $dark-meta;
-
-            &:hover {
-                color: $dark-link-hover;
-            }
-        }
-    }
-
-    .theme-toggle-icon {
-        color: $dark-meta;
-
-        &::after {
-            content: "☽\FE0E";
-        }
-    }
-
-    .sidenote,
-    .marginnote {
-        color: $dark-sidenote;
-    }
-
-    pre,
-    code {
-        background-color: $dark-code-bg;
-        color: $dark-text;
-    }
-
-    pre code {
-        background: none;
-    }
-
-    hr {
-        border-top-color: $dark-rule;
-    }
-
-    .content-meta,
-    .page-date,
-    .subtitle,
-    time {
-        color: $dark-meta;
-    }
-
-    .post-description {
-        color: $dark-sidenote;
-    }
-
-    .post-meta {
-        color: $dark-meta;
-    }
-
-    .page-footer,
-    .page-footer-menu {
-        a {
-            color: $dark-meta;
-
-            &:hover {
-                color: $dark-link-hover;
-            }
-        }
-    }
-
-    .post-nav {
-        border-top-color: $dark-rule;
-    }
-
-    .previous-post,
-    .next-post {
-        .post-nav-dir { color: $dark-meta; }
-        .post-nav-title { color: $dark-link; }
-    }
-
-    .previous-post a,
-    .next-post a {
-        color: $dark-meta;
-
-        &:hover {
-            color: $dark-link-hover;
-        }
-    }
-
-    .blog-list {
-        .post-date {
-            color: $dark-meta;
-        }
-
-        .post-summary {
-            color: $dark-sidenote;
-        }
-    }
-
-    .recent-posts {
-        .post-date {
-            color: $dark-meta;
-        }
-    }
-
-    .home-links a {
-        color: $dark-link;
-
-        &:hover {
-            color: $dark-link-hover;
-        }
-    }
-
-    .subscribe-form {
-        border-top-color: $dark-rule;
-
-        p {
-            color: $dark-meta;
-        }
-
-        .privacyPolicy a {
-            color: $dark-meta;
-        }
-
-        input[type="email"] {
-            border-color: $dark-rule;
-            background: $dark-code-bg;
-            color: $dark-text;
-        }
-
-        input[type="submit"] {
-            background: $dark-link;
-            color: $dark-bg;
-
-            &:hover {
-                background: $dark-link-hover;
-            }
-        }
-    }
-
-    .promptbox {
-        background: color-mix(in srgb, #{$dark-link} 8%, #{$dark-bg});
-        border-left-color: color-mix(in srgb, #{$dark-link} 55%, #{$dark-rule});
-
-        em {
-            color: $dark-sidenote;
-        }
-    }
-
-    .post-subscribe {
-        background: color-mix(in srgb, #{$dark-link} 8%, #{$dark-bg});
-        border-left-color: $dark-link;
-
-        h3 {
-            color: $dark-link;
-        }
-
-        p {
-            color: $dark-meta;
-        }
-
-        .privacyPolicy a {
-            color: $dark-meta;
-        }
-
-        input[type="email"] {
-            border-color: $dark-rule;
-            background: $dark-code-bg;
-            color: $dark-text;
-        }
-
-        input[type="submit"] {
-            background: $dark-link;
-            color: $dark-bg;
-
-            &:hover {
-                background: $dark-link-hover;
-            }
-        }
-    }
-
-    .dot-field-bg {
-        filter: invert(0.85) brightness(0.6);
-    }
-
-    article > figure img {
-        filter: invert(0.85) brightness(0.8);
-    }
-
-    // Hero is a monochrome alpha cutout nested in <section>, so the rule above
-    // (direct-child only) misses it — invert it explicitly so dark ink reads
-    // as light ink on the dark page, alpha showing the background through.
-    article .hero-img img {
-        filter: invert(0.92) brightness(1.05);
-    }
-
-    #cookie-banner {
-        background: $dark-bg;
-        border-top-color: $dark-rule;
-        color: $dark-meta;
-
-        button {
-            border-color: $dark-rule;
-            color: $dark-meta;
-
-            &:hover {
-                background: $dark-link;
-                color: $dark-bg;
-                border-color: $dark-link;
-            }
-        }
-    }
-}
+// Buttons (CV download)
+.btn { display: inline-flex; align-items: center; gap: .4rem; font-family: $sans; font-size: .92rem; padding: .3rem .85rem; border: 1px solid var(--accent); color: var(--accent) !important; border-radius: 3px; }
+.btn:hover { background: var(--accent); color: var(--bg) !important; text-decoration: none; }
+.prose .reach { margin: 1.6rem 0 .6rem; }
+.prose .reach a:not(.btn) { border-bottom: 0; }
+.prose .reach + p small, .prose .reach + p { margin-top: 0; }
+// Inside .prose, the link-underline rules would recolour the button's bottom edge.
+.prose a.btn, .prose a.btn:hover { border: 1px solid var(--accent); }
