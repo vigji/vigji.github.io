@@ -18,7 +18,7 @@ enableRobotsTXT = true
 [params]
   subtitle = "Data, cells, brains, and code"
   author = "Luigi Petrucco"
-  description = "Personal site of Luigi Petrucco — data scientist, AI engineer, part-time AI alignment researcher, and former neuroscientist. Writing about the neuroscience of brains and AI models."
+  description = "Personal site of Luigi Petrucco — AI unit lead and data scientist at Afliant, part-time AI alignment researcher, and former neuroscientist. Writing about the neuroscience of brains and AI models."
   defaultImage = "/images/og-default.png"
   codeblocksdark = false
   marginNoteInd = "⊕"
@@ -36,8 +36,7 @@ enableRobotsTXT = true
   email = "luigi.petrucco@gmail.com"
   google_scholar = "FQDeRWQAAAAJ"
   lesswrong = "vigji"
-  # orcid: set to your ORCID iD (e.g. "0000-0000-0000-0000") once confirmed; left empty = omitted from structured data
-  orcid = ""
+  orcid = "0000-0003-4001-0564"
 
 [taxonomies]
 

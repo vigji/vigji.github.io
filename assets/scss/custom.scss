@@ -401,8 +401,13 @@ article {
 
 .home-bio {
     font-size: 1.1rem;
-    max-width: 40rem;
+    max-width: 46rem;
     line-height: 1.55;
+
+    // theme sets section > p to 55%, which made the bio a narrow column
+    p {
+        width: 100%;
+    }
 }
 
 .home-links {
