@@ -41,65 +41,42 @@
 <meta name="twitter:image" content="{{ $ogImage }}">
 
 {{/* --- JSON-LD --- */}}
-{{ if .IsHome }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "{{ .Site.Params.author }}",
-  "url": "{{ .Site.BaseURL }}",
-  "email": "mailto:{{ .Site.Params.email }}",
-  "jobTitle": "Data Scientist & AI Engineer",
-  "description": "{{ .Site.Params.description }}",
-  "worksFor": { "@type": "Organization", "name": "Afliant", "url": "https://afliant.com" },
-  "alumniOf": [
-    { "@type": "CollegeOrUniversity", "name": "Technical University of Munich / Max Planck Institute for Biological Intelligence" },
-    { "@type": "Organization", "name": "Istituto Italiano di Tecnologia" }
-  ],
-  "sameAs": [
-    "https://github.com/{{ .Site.Params.github }}",
-    "https://mastodon.social/@vigji",
-    "https://bsky.app/profile/{{ .Site.Params.bluesky }}",
-    "https://scholar.google.com/citations?user={{ .Site.Params.google_scholar }}",
-    "https://www.lesswrong.com/users/{{ .Site.Params.lesswrong }}"{{ with .Site.Params.orcid }},
-    "https://orcid.org/{{ . }}"{{ end }}
-  ]
-}
-</script>
-{{ else if .IsPage }}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "{{ .Title }}",
-  "description": "{{ $desc }}",
-  "image": "{{ $ogImage }}",
-  "datePublished": "{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}",
-  "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}",
-  "author": {
-    "@type": "Person",
-    "name": "{{ .Site.Params.author }}",
-    "url": "{{ .Site.BaseURL }}",
-    "sameAs": [
-    "https://github.com/{{ .Site.Params.github }}",
-    "https://mastodon.social/@vigji",
-    "https://bsky.app/profile/{{ .Site.Params.bluesky }}",
-    "https://scholar.google.com/citations?user={{ .Site.Params.google_scholar }}",
-    "https://www.lesswrong.com/users/{{ .Site.Params.lesswrong }}"{{ with .Site.Params.orcid }},
-    "https://orcid.org/{{ . }}"{{ end }}
-    ]
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "{{ .Site.Params.author }}"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "{{ .Permalink }}"
-  }
-}
-</script>
-{{ end }}
+{{- $base := .Site.BaseURL -}}
+{{- $sameAs := slice (printf "https://github.com/%s" .Site.Params.github) "https://mastodon.social/@vigji" (printf "https://bsky.app/profile/%s" .Site.Params.bluesky) (printf "https://scholar.google.com/citations?user=%s" .Site.Params.google_scholar) (printf "https://www.lesswrong.com/users/%s" .Site.Params.lesswrong) -}}
+{{- with .Site.Params.orcid }}{{ $sameAs = $sameAs | append (printf "https://orcid.org/%s" .) }}{{ end -}}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" $base)
+  "name" .Site.Params.author
+  "url" $base
+  "email" (printf "mailto:%s" .Site.Params.email)
+  "jobTitle" "AI Unit Lead & Data Scientist"
+  "description" .Site.Params.description
+  "disambiguatingDescription" "AI engineer, AI alignment researcher and former neuroscientist based in Trentino, Italy. Not the Italian actor Luigi Petrucci."
+  "worksFor" (dict "@type" "Organization" "name" "Afliant" "url" "https://afliant.com")
+  "alumniOf" (slice
+    (dict "@type" "CollegeOrUniversity" "name" "LMU Munich / Max Planck Institute of Neurobiology")
+    (dict "@type" "Organization" "name" "Istituto Italiano di Tecnologia"))
+  "sameAs" $sameAs -}}
+{{- $ld := dict -}}
+{{- if .IsHome -}}
+  {{- $ld = merge $person (dict "@context" "https://schema.org") -}}
+{{- else if and .IsPage (in (slice "/about/" "/cv/") .RelPermalink) -}}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "ProfilePage" "name" .Title "description" $desc "url" .Permalink "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "mainEntity" $person -}}
+{{- else if .IsPage -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" "Article"
+    "headline" .Title
+    "description" $desc
+    "image" $ogImage
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" $person
+    "publisher" (dict "@id" (printf "%s#person" $base))
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) -}}
+{{- end }}
+{{ with $ld }}<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>{{ end }}
 
 <script>
 // Apply theme before paint to avoid flash

@@ -5,11 +5,12 @@
     "label": "AI Engineer & Researcher",
     "email": "luigi.petrucco@gmail.com",
     "url": "https://vigji.github.io",
-    "summary": "Neuroscientist turned AI engineer. I build and evaluate LLM systems at Afliant and run independent research on model behaviour. PhD in Neuroscience (Max Planck Institute for Neurobiology), with a decade of open-source scientific software behind me.",
+    "summary": "Neuroscientist turned AI engineer. I build and evaluate LLM systems at Afliant and run independent research on model behaviour. PhD in Neuroscience (LMU Munich / Max Planck Institute of Neurobiology), with a decade of open-source scientific software behind me.",
     "location": { "city": "Rovereto", "region": "Trentino-Alto Adige", "countryCode": "IT" },
     "profiles": [
       { "network": "GitHub", "username": "vigji", "url": "https://github.com/vigji" },
       { "network": "Google Scholar", "username": "Luigi Petrucco", "url": "https://scholar.google.com/citations?user=FQDeRWQAAAAJ" },
+      { "network": "ORCID", "username": "0000-0003-4001-0564", "url": "https://orcid.org/0000-0003-4001-0564" },
       { "network": "LessWrong", "username": "vigji", "url": "https://www.lesswrong.com/users/vigji" },
       { "network": "Bluesky", "username": "vigji.bsky.social", "url": "https://bsky.app/profile/vigji.bsky.social" }
     ]
@@ -117,6 +118,7 @@
     }
   ],
   "projects": [
+    { "name": "Integrity monitoring in agent swarms", "url": "https://vigji.github.io/arena-capstone-agent-swarms.pdf", "description": "Embedded monitors overseeing ten-agent swarms on Lean proofs behind an exploitable grader. Best capstone project at ARENA 9.0, with J. Esposito. Work in progress, manuscript in preparation.", "keywords": ["multi-agent", "oversight"] },
     { "name": "muse-spark-open-charter", "url": "https://vigji.github.io/muse-spark-open-charter/", "description": "Reconstructing a model's unpublished spec from its chain of thought.", "keywords": ["interpretability", "model specs"] },
     { "name": "reward-seeking-replication", "url": "https://github.com/vigji/reward-seeking-replication", "description": "Reward-seeking before vs. after RL on Olmo 3.", "keywords": ["RL", "reward hacking"] },
     { "name": "agent-census", "url": "https://vigji.github.io/agent-census/", "description": "A live census of where AI agents talk to each other.", "keywords": ["agents"] },
@@ -126,6 +128,6 @@
   ],
   "meta": {
     "canonical": "https://vigji.github.io/resume.json",
-    "lastModified": "2026-12-08"
+    "lastModified": "2026-12-21"
   }
 }
