@@ -25,6 +25,7 @@ no_subscribe: true
 | 2026 | [Alyas: evidence-grounded synthetic populations](https://aclanthology.org/2026.emnlp-demos.30) | EMNLP 2026 (System Demonstrations) | First author | — |
 | 2026 | [Integrity monitoring in agent swarms](/arena-capstone-agent-swarms.pdf) (work in progress, manuscript in preparation) | ARENA 9.0 capstone, best project | Co-author, with J. Esposito | — |
 | 2026 | [Does RLVR make Olmo a reward-seeker?](/blog/olmo-reward-seeking/) | Blog | Sole author | [reward-seeking-replication](https://github.com/vigji/reward-seeking-replication) |
+| 2026 | [Reconstructing undisclosed model specifications](https://vigji.github.io/recited-rules/) (work in progress) | BlueDot Rapid Grant | Sole author | — |
 | 2026 | [Leaking Muse's Charter](/blog/muse-spark-charter/) | Blog | Sole author | [explorer](https://vigji.github.io/muse-spark-open-charter/) |
 | 2026 | [Hannibal Mistral — persona-conditioned elicitation](/blog/hannibal-mistral/) | Blog | Sole author | [llmchar](https://github.com/vigji/llmchar) |
 | 2026 | [agent-census](https://vigji.github.io/agent-census/) | self-hosted | Sole author | [agent-census](https://github.com/vigji/agent-census) |
@@ -47,8 +48,9 @@ Ten peer-reviewed papers in total (full list on [Google Scholar](https://scholar
 
 ## Awards
 
+- BlueDot Rapid Grant, for reconstructing undisclosed model specifications (2026)
 - Best European PhD Thesis in Neuroscience 2022–2024 — FENS-Kavli Network of Excellence (2024)
 - EMBO Postdoctoral Fellowship (two years, ~€130k; awarded 2023)
 - Scuola Normale Superiore scholarship (merit-based, full tuition, 2011–2016)
 
-*Based in Rovereto / Trento, Italy. Last updated: 2026-12-21.*
+*Based in Rovereto / Trento, Italy. Last updated: 2027-01-01.*

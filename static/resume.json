@@ -96,6 +96,7 @@
     { "name": "Languages", "keywords": ["Italian (native)", "English (fluent)", "German (basic)"] }
   ],
   "awards": [
+    { "title": "BlueDot Rapid Grant (reconstructing undisclosed model specifications)", "date": "2026", "awarder": "BlueDot Impact" },
     { "title": "Best European PhD Thesis in Neuroscience 2022–2024", "date": "2024", "awarder": "FENS-Kavli Network of Excellence" },
     { "title": "EMBO Postdoctoral Fellowship (~€130k, two years)", "date": "2023", "awarder": "EMBO" },
     { "title": "Scuola Normale Superiore scholarship (merit-based, full tuition)", "date": "2011", "awarder": "Scuola Normale Superiore" }
@@ -127,6 +128,6 @@
   ],
   "meta": {
     "canonical": "https://vigji.github.io/resume.json",
-    "lastModified": "2026-12-21"
+    "lastModified": "2027-01-01"
   }
 }
